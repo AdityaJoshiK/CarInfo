@@ -29,8 +29,8 @@
         <div class="account-login container">
             <!--page-title-->
 
-            <form action="#" method="post" id="login-form">
-                <input name="form_key" type="hidden" value="EPYwQxF6xoWcjLUr">
+            @* <form action="#" method="post" id="login-form"> *@
+                @* <input name="form_key" type="hidden" value="EPYwQxF6xoWcjLUr"> *@
                 <fieldset class="col2-set">
                     <div class="col-1 new-users">
                         <strong>New Customers</strong>
@@ -50,6 +50,7 @@
                             <p>If you don't' have an account with us, please Register.</p>
                             <form asp-action="Registration">
                                 <ul class="form-list">
+                                    <input type="hidden" asp-for="EmailVerificationCode" />
                                     <li>
                                         <label asp-for="Email">Email Address<em class="required">*</em></label>
                                         <div class="input-box">
@@ -57,6 +58,16 @@
                                             <span asp-validation-for="Email" class="text-danger"></span>
                                         </div>
                                     </li>
+                                    @if (Model != null && !Model.IsEmailVerified)
+                                    {
+                                        <li>
+                                            <label for="otp">Enter OTP<em class="required">*</em></label>
+                                            <div class="input-box">
+                                                <input type="text" asp-for="EmailVerificationCode" class="input-text required-entry" id="otp" />
+                                                <span asp-validation-for="EmailVerificationCode" class="text-danger"></span>
+                                            </div>
+                                        </li>
+                                    }
                                     <li>
                                         <label asp-for="Password">Password<em class="required">*</em></label>
                                         <div class="input-box">
@@ -92,7 +103,7 @@
                         </div> <!--content-->
                     </div> <!--col-2 registered-users-->
                 </fieldset> <!--col2-set-->
-            </form>
+            @* </form> *@
 
         </div> <!--account-login-->
 
